@@ -34,9 +34,11 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => (
   >
     {/* Title */}
     <div>
-      <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
+      <h3 className="text-white text-[18px] sm:text-[22px] md:text-[24px] font-bold leading-snug">
+        {experience.title}
+      </h3>
       <p
-        className="text-secondary text-[16px] font-semibold"
+        className="text-secondary text-[13px] sm:text-[15px] md:text-[16px] font-semibold break-words"
         style={{ margin: 0 }}
       >
         {experience.company_name}
@@ -48,7 +50,7 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => (
       {experience.points.map((point, i) => (
         <li
           key={`experience-point-${i}`}
-          className="text-white-100 text-[14px] pl-1 tracking-wider experience-point"
+          className="text-white-100 text-[13px] sm:text-[14px] pl-1 tracking-wide experience-point leading-relaxed"
           style={{ animationDelay: `${i * 0.15}s` }}
         >
           {point}
@@ -69,7 +71,7 @@ const Experience = () => {
       </motion.div>
 
       {/* Experience Card */}
-      <div className="mt-20 flex flex-col">
+      <div className="mt-12 sm:mt-20 flex flex-col overflow-x-hidden">
         <VerticalTimeline>
           {EXPERIENCES.map((experience, i) => (
             <ExperienceCard key={i} experience={experience} />

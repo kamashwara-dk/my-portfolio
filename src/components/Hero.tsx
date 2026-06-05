@@ -6,12 +6,12 @@ import profilePic from "../assets/photo.jpeg";
 
 const Hero = () => {
   return (
-    <section className={`relative w-full h-screen mx-auto`}>
+    <section className="relative w-full min-h-screen min-h-[100dvh] mx-auto overflow-hidden">
       {/* Hero Text — stays in upper portion */}
       <div
-        className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 pointer-events-none`}
+        className={`absolute inset-x-0 top-[96px] sm:top-[110px] md:top-[120px] bottom-24 sm:bottom-16 max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-3 sm:gap-5 pointer-events-none z-10`}
       >
-        <div className='flex flex-col justify-center items-center mt-5'>
+        <div className='hidden xs:flex flex-col justify-center items-center mt-5 flex-shrink-0'>
           {/* Animated dot */}
           <motion.div
             initial={{ scale: 0, opacity: 0 }}
@@ -31,7 +31,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="flex flex-col-reverse sm:flex-row items-start sm:items-center gap-3 sm:gap-8 mb-2 sm:mb-4"
           >
-            <h1 className={`${styles.heroHeadText} text-white`}>
+            <h1 className={`${styles.heroHeadText} hero-head-text text-white max-w-full`}>
               Hi, I'm <span className='text-[#915EFF]'>Kamashwara</span>
             </h1>
 
@@ -63,11 +63,13 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* 3D Computer — fills full section, model self-positions via camera */}
-      <ComputersCanvas />
+      {/* 3D Computer — absolute layer under text */}
+      <div className="absolute inset-0 top-14 sm:top-16 z-0">
+        <ComputersCanvas />
+      </div>
 
       {/* Scroll indicator */}
-      <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center'>
+      <div className='absolute bottom-6 sm:bottom-10 w-full flex justify-center items-center z-10 pointer-events-auto'>
         <a href='#about' onClick={(e) => {
           e.preventDefault();
           const el = document.getElementById('about');

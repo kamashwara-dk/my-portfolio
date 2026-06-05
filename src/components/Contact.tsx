@@ -68,11 +68,11 @@ const Contact = () => {
 
   return (
     <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
+      className={`xl:mt-12 flex lg:flex-row flex-col-reverse gap-8 lg:gap-10 overflow-hidden`}
     >
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
+        className='flex-[0.75] min-w-0 bg-black-100 p-4 sm:p-6 md:p-8 rounded-2xl w-full'
       >
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
@@ -80,7 +80,7 @@ const Contact = () => {
         <form
           ref={formRef}
           onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
+          className='mt-8 sm:mt-12 flex flex-col gap-6 sm:gap-8'
         >
           <label className='flex flex-col'>
             <span className='text-white font-medium mb-4'>Your Name</span>
@@ -118,7 +118,7 @@ const Contact = () => {
 
           <button
             type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary btn-gradient'
+            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-full sm:w-fit text-white font-bold shadow-md shadow-primary btn-gradient min-h-[44px]'
           >
             {loading ? "Sending..." : "Send"}
           </button>
@@ -144,7 +144,7 @@ const Contact = () => {
 
       <motion.div
         variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
+        className='flex-1 w-full min-h-[280px] sm:min-h-[350px] md:min-h-[450px] lg:min-h-[500px] h-[300px] sm:h-[350px] md:h-[500px]'
       >
         <EarthCanvas />
       </motion.div>

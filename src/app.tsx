@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 import {
   About,
@@ -16,64 +16,78 @@ import {
 import Footer from "./components/Footer";
 import BackgroundAnimation from "./components/BackgroundAnimation";
 import LandingPage from "./components/LandingPage";
+import PageTransition from "./components/PageTransition";
 
 const App = () => {
-  const [showPortfolio, setShowPortfolio] = useState(false);
+  const [landingActive, setLandingActive] = useState(true);
+  const [portfolioRevealed, setPortfolioRevealed] = useState(false);
+  const [transitioning, setTransitioning] = useState(false);
+
+  useEffect(() => {
+    if (!landingActive) {
+      document.body.classList.remove("landing-active");
+    }
+  }, [landingActive]);
+
+  const handleReveal = () => {
+    setPortfolioRevealed(true);
+    setTransitioning(true);
+  };
+
+  const handleTransitionComplete = () => {
+    setLandingActive(false);
+    setTimeout(() => setTransitioning(false), 120);
+  };
 
   return (
     <BrowserRouter>
-      {/* Landing page — shown first, unmounts after enter */}
-      <LandingPage onEnter={() => setShowPortfolio(true)} />
+      <PageTransition active={transitioning} />
 
-      {/* Main portfolio — revealed after landing wipe */}
-      <AnimatePresence>
-        {showPortfolio && (
-          <motion.div
-            key="portfolio"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="relative z-0 bg-primary overflow-x-hidden"
-          >
-            {/* Global background animation — runs across entire portfolio */}
-            <BackgroundAnimation />
+      {landingActive && (
+        <LandingPage
+          onReveal={handleReveal}
+          onComplete={handleTransitionComplete}
+        />
+      )}
 
-            {/* Global stars background */}
-            <div className="fixed inset-0 z-[0] pointer-events-none">
-              <StarsCanvas />
-            </div>
+      <motion.div
+        initial={false}
+        animate={{
+          opacity: portfolioRevealed ? 1 : 0,
+          y: portfolioRevealed ? 0 : 28,
+        }}
+        transition={{
+          duration: 0.75,
+          ease: [0.22, 1, 0.36, 1],
+          delay: portfolioRevealed ? 0.18 : 0,
+        }}
+        className="relative z-0 bg-primary overflow-x-hidden max-w-[100vw]"
+        aria-hidden={!portfolioRevealed}
+      >
+        <BackgroundAnimation />
 
-            {/* Navbar */}
-            <Navbar />
+        <div className="fixed inset-0 z-[0] pointer-events-none">
+          <StarsCanvas />
+        </div>
 
-            {/* Hero Section */}
-            <div className="relative bg-hero-pattern bg-cover bg-no-repeat bg-center">
-              <Hero />
-            </div>
+        <Navbar />
 
-            {/* About & Tech */}
-            <About />
-            <Tech />
+        <div className="relative bg-hero-pattern bg-cover bg-no-repeat bg-center">
+          <Hero />
+        </div>
 
-            {/* Experience */}
-            <Experience />
+        <About />
+        <Tech />
+        <Experience />
+        <Works />
+        <Certifications />
 
-            {/* Projects */}
-            <Works />
+        <div className="relative z-0">
+          <Contact />
+        </div>
 
-            {/* Certifications */}
-            <Certifications />
-
-            {/* Contact */}
-            <div className="relative z-0">
-              <Contact />
-            </div>
-
-            {/* Footer */}
-            <Footer />
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <Footer />
+      </motion.div>
     </BrowserRouter>
   );
 };

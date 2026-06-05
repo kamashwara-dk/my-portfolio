@@ -47,7 +47,7 @@ const Footer = () => {
       )}
     >
       <div className="w-full flex flex-col sm:flex-row justify-between items-center max-w-7xl mx-auto gap-4">
-        <p className="text-secondary text-sm sm:text-base font-medium">
+        <p className="text-secondary text-xs sm:text-sm md:text-base font-medium text-center sm:text-left px-2">
           &copy; {new Date().getFullYear()} Kamashwara D K. All rights reserved.
         </p>
 

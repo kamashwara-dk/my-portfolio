@@ -170,8 +170,8 @@ const AnimatedName = () => {
       variants={container}
       initial="hidden"
       animate="show"
-      className="font-black tracking-tight leading-none select-none whitespace-nowrap"
-      style={{ perspective: 600, fontSize: "clamp(1.6rem, 4vw, 3rem)" }}
+      className="font-black tracking-tight leading-tight select-none text-center md:text-left max-w-full"
+      style={{ perspective: 600, fontSize: "clamp(1.35rem, 5vw, 3rem)" }}
     >
       {chars.map((ch, i) => (
         <motion.span
@@ -224,6 +224,7 @@ const TiltPhoto = () => {
   }, [rotX, rotY]);
 
   return (
+    <div className="relative">
     <motion.div
       ref={ref}
       onMouseMove={onMove}
@@ -268,7 +269,7 @@ const TiltPhoto = () => {
       <motion.img
         src={profilePic}
         alt="Kamashwara D K"
-        className="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-[#915EFF] relative z-10 block"
+        className="w-28 h-28 xs:w-32 xs:h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-full object-cover border-4 border-[#915EFF] relative z-10 block"
         style={{
           boxShadow: "0 0 0 4px rgba(145,94,255,0.25), 0 0 50px rgba(145,94,255,0.45)",
           transform: "translateZ(20px)",
@@ -276,15 +277,15 @@ const TiltPhoto = () => {
         whileHover={{ scale: 1.04 }}
         transition={{ type: "spring", stiffness: 300 }}
       />
+    </motion.div>
 
-      {/* Status badge */}
+      {/* Status badge — outside 3D tilt so it always stays above the photo */}
       <motion.div
-        className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full z-20 whitespace-nowrap"
+        className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full z-30 whitespace-nowrap pointer-events-none"
         style={{
           background: "rgba(13,10,46,0.9)",
           border: "1px solid rgba(0,206,168,0.45)",
           backdropFilter: "blur(8px)",
-          transform: "translateZ(30px)",
         }}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -297,7 +298,7 @@ const TiltPhoto = () => {
         />
         <span className="text-[10px] text-[#00cea8] font-semibold tracking-wide">Available for Work</span>
       </motion.div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -311,9 +312,7 @@ const techIcons = [
   { src: mongodbIcon,    label: "MongoDB",    angle: 300 },
 ];
 
-const FloatingTechIcons = () => {
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
-  const radius = isMobile ? 105 : 128;
+const FloatingTechIcons = ({ radius }: { radius: number }) => {
 
   return (
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -345,7 +344,7 @@ const FloatingTechIcons = () => {
             >
               <img src={src} alt={label} className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
             </motion.div>
-            <span className="text-[9px] text-[#aaa6c3]/70 font-medium tracking-wide">{label}</span>
+            <span className="text-[10px] sm:text-[11px] text-[#aaa6c3]/70 font-medium tracking-wide hidden xs:block">{label}</span>
           </motion.div>
         );
       })}
@@ -368,7 +367,7 @@ const CursorGlow = () => {
 
   return (
     <motion.div
-      className="fixed pointer-events-none z-0 w-[440px] h-[440px] rounded-full"
+      className="fixed pointer-events-none z-0 w-[min(90vw,440px)] h-[min(90vw,440px)] rounded-full hidden sm:block"
       style={{
         x: sx, y: sy,
         background: "radial-gradient(circle, rgba(145,94,255,0.07) 0%, transparent 65%)",
@@ -377,39 +376,7 @@ const CursorGlow = () => {
   );
 };
 
-// ─── Cinematic wipe transition overlay ───────────────────────────────────────
-const WipeTransition = ({ active }: { active: boolean }) => (
-  <AnimatePresence>
-    {active && (
-      <>
-        {/* Top half wipes up */}
-        <motion.div
-          className="fixed inset-x-0 top-0 z-[60]"
-          style={{ height: "50vh", background: "linear-gradient(180deg,#050816 0%,#0d0a2e 100%)" }}
-          initial={{ y: 0 }}
-          animate={{ y: "-100%" }}
-          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
-        />
-        {/* Bottom half wipes down */}
-        <motion.div
-          className="fixed inset-x-0 bottom-0 z-[60]"
-          style={{ height: "50vh", background: "linear-gradient(0deg,#050816 0%,#0d0a2e 100%)" }}
-          initial={{ y: 0 }}
-          animate={{ y: "100%" }}
-          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
-        />
-        {/* Purple flash line at center */}
-        <motion.div
-          className="fixed inset-x-0 z-[61]"
-          style={{ top: "50%", height: 2, background: "linear-gradient(90deg,transparent,#915EFF,#00cea8,transparent)" }}
-          initial={{ scaleX: 0, opacity: 1 }}
-          animate={{ scaleX: 1, opacity: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-        />
-      </>
-    )}
-  </AnimatePresence>
-);
+export const TRANSITION_COMPLETE_MS = 920;
 
 // ─── Stats counter ────────────────────────────────────────────────────────────
 const stats = [
@@ -421,7 +388,7 @@ const stats = [
 
 const StatCard = ({ value, label, suffix, delay }: typeof stats[0] & { delay: number }) => (
   <motion.div
-    className="text-center px-4 py-2 rounded-xl"
+    className="text-center px-2 sm:px-4 py-2 rounded-xl w-full"
     style={{
       background: "rgba(21,16,48,0.6)",
       border: "1px solid rgba(145,94,255,0.2)",
@@ -442,16 +409,57 @@ const StatCard = ({ value, label, suffix, delay }: typeof stats[0] & { delay: nu
     >
       {value}{suffix}
     </div>
-    <div className="text-[10px] text-[#aaa6c3] uppercase tracking-widest mt-0.5">{label}</div>
+    <div className="text-[10px] sm:text-[11px] text-[#aaa6c3] uppercase tracking-wider sm:tracking-widest mt-0.5">{label}</div>
   </motion.div>
+);
+
+// ─── Scroll-to-explore indicator ─────────────────────────────────────────────
+const ScrollExplore = ({ onExplore }: { onExplore: () => void }) => (
+  <motion.button
+    type="button"
+    onClick={onExplore}
+    className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-2 group"
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: 2.4, duration: 0.6 }}
+    aria-label="Scroll to explore portfolio"
+  >
+    <span className="text-[10px] text-[#aaa6c3]/55 tracking-[0.2em] uppercase group-hover:text-[#00cea8] transition-colors duration-300">
+      Scroll to explore
+    </span>
+    <motion.div
+      className="w-6 h-10 rounded-full border-2 border-[#915EFF]/45 flex justify-center pt-2 group-hover:border-[#00cea8]/60 transition-colors duration-300"
+      animate={{ y: [0, 4, 0] }}
+      transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <motion.div
+        className="w-1 h-2 rounded-full bg-[#00cea8]"
+        animate={{ y: [0, 10, 0], opacity: [1, 0.2, 1] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+      />
+    </motion.div>
+    <motion.svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-4 h-4 text-[#915EFF]/60 group-hover:text-[#00cea8] transition-colors duration-300"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2}
+      animate={{ y: [0, 5, 0] }}
+      transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+    </motion.svg>
+  </motion.button>
 );
 
 // ─── Main Landing Page ────────────────────────────────────────────────────────
 interface LandingPageProps {
-  onEnter: () => void;
+  onReveal: () => void;
+  onComplete: () => void;
 }
 
-const LandingPage = ({ onEnter }: LandingPageProps) => {
+const LandingPage = ({ onReveal, onComplete }: LandingPageProps) => {
   const roles = [
     "Cloud Computing Engineer",
     "AI / ML Developer",
@@ -460,28 +468,97 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
     "Backend Engineer",
   ];
   const role = useTypewriter(roles, 72, 2000);
+  const [orbitRadius, setOrbitRadius] = useState(128);
   const [exiting, setExiting] = useState(false);
   const [gone, setGone] = useState(false);
   const [ripple, setRipple] = useState(false);
+  const exploreTriggered = useRef(false);
 
-  const handleEnter = () => {
-    if (exiting) return;
-    setRipple(true);
+  const handleExplore = useCallback((viaScroll = false) => {
+    if (exiting || exploreTriggered.current) return;
+    exploreTriggered.current = true;
+    if (!viaScroll) setRipple(true);
     setExiting(true);
-    setTimeout(() => { setGone(true); onEnter(); }, 700);
-  };
+
+    document.body.classList.remove("landing-active");
+    onReveal();
+
+    if (!viaScroll) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    setTimeout(() => {
+      setGone(true);
+      onComplete();
+    }, TRANSITION_COMPLETE_MS);
+  }, [exiting, onReveal, onComplete]);
+
+  useEffect(() => {
+    document.body.classList.add("landing-active");
+    return () => document.body.classList.remove("landing-active");
+  }, []);
+
+  useEffect(() => {
+    const updateOrbit = () => {
+      const width = window.innerWidth;
+      if (width < 380) setOrbitRadius(78);
+      else if (width < 640) setOrbitRadius(92);
+      else setOrbitRadius(128);
+    };
+
+    updateOrbit();
+    window.addEventListener("resize", updateOrbit);
+    return () => window.removeEventListener("resize", updateOrbit);
+  }, []);
+
+  useEffect(() => {
+    if (exiting) return;
+
+    let wheelAccumulator = 0;
+    let wheelResetTimer: ReturnType<typeof setTimeout>;
+
+    const onWheel = (e: WheelEvent) => {
+      wheelAccumulator += e.deltaY;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => {
+        wheelAccumulator = 0;
+      }, 200);
+      if (wheelAccumulator > 90) handleExplore(true);
+    };
+
+    let touchStartY = 0;
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      const delta = touchStartY - e.changedTouches[0].clientY;
+      if (delta > 60) handleExplore(true);
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+
+    return () => {
+      clearTimeout(wheelResetTimer);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [exiting, handleExplore]);
 
   if (gone) return null;
 
   return (
     <>
-      <WipeTransition active={exiting} />
-
       <motion.div
-        className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
-        style={{ background: "linear-gradient(135deg,#050816 0%,#0d0a2e 50%,#050816 100%)" }}
-        animate={exiting ? { opacity: 0 } : { opacity: 1 }}
-        transition={{ duration: 0.4, delay: exiting ? 0.3 : 0 }}
+        className="fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto py-6 sm:py-0"
+        style={{
+          background: "linear-gradient(135deg,#050816 0%,#0d0a2e 50%,#050816 100%)",
+          pointerEvents: exiting ? "none" : "auto",
+        }}
+        animate={{ opacity: exiting ? 0 : 1 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Backgrounds */}
         <ParticleCanvas />
@@ -490,13 +567,13 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
         <CursorGlow />
 
         {/* Ambient blobs */}
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full opacity-[0.07] blur-[100px] pointer-events-none"
+        <div className="absolute top-1/4 left-1/4 w-[min(100vw,500px)] h-[min(100vw,500px)] rounded-full opacity-[0.07] blur-[100px] pointer-events-none"
           style={{ background: "radial-gradient(circle,#915EFF,transparent)" }} />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full opacity-[0.07] blur-[100px] pointer-events-none"
+        <div className="absolute bottom-1/4 right-1/4 w-[min(80vw,400px)] h-[min(80vw,400px)] rounded-full opacity-[0.07] blur-[100px] pointer-events-none"
           style={{ background: "radial-gradient(circle,#00cea8,transparent)" }} />
 
         {/* ── Corner labels ── */}
-        <motion.div className="absolute top-5 left-5 z-10"
+        <motion.div className="absolute top-5 left-5 z-10 hidden sm:block"
           initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.0 }}>
           <p className="text-[#aaa6c3]/35 text-[9px] tracking-widest uppercase">Welcome to</p>
           <p className="text-xs font-bold" style={{
@@ -505,7 +582,7 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
           }}>Kamashwara's Space</p>
         </motion.div>
 
-        <motion.div className="absolute top-5 right-5 text-right z-10"
+        <motion.div className="absolute top-5 right-5 text-right z-10 hidden sm:block"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.0 }}>
           <p className="text-[#aaa6c3]/35 text-[9px] tracking-widest uppercase">Portfolio</p>
           <p className="text-[#915EFF]/50 text-[9px] font-mono">v1.1.4</p>
@@ -513,22 +590,28 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
 
         {/* ── Main card — two-column on md+, single column on mobile ── */}
         <motion.div
-          className="relative z-10 w-full mx-4 flex flex-col md:flex-row items-center gap-6 md:gap-10 px-6 py-8 md:px-10 md:py-10 rounded-3xl"
+          className="relative z-10 w-full mx-2 sm:mx-4 flex flex-col md:flex-row items-center gap-4 sm:gap-6 md:gap-10 px-4 sm:px-6 py-6 sm:py-8 md:px-10 md:py-10 rounded-2xl sm:rounded-3xl my-auto"
           style={{
-            background: "rgba(5,8,22,0.5)",
+            background: exiting ? "rgba(5,8,22,0.85)" : "rgba(5,8,22,0.5)",
             border: "1px solid rgba(145,94,255,0.18)",
-            backdropFilter: "blur(22px)",
+            backdropFilter: exiting ? "none" : "blur(22px)",
+            WebkitBackdropFilter: exiting ? "none" : "blur(22px)",
             boxShadow: "0 0 80px rgba(145,94,255,0.08), inset 0 0 40px rgba(145,94,255,0.03)",
             maxWidth: "min(92vw, 860px)",
           }}
           initial={{ opacity: 0, scale: 0.93, y: 28 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          animate={
+            exiting
+              ? { opacity: 0, scale: 0.94, y: 28 }
+              : { opacity: 1, scale: 1, y: 0 }
+          }
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* ── LEFT: Photo + floating icons ── */}
-          <div className="relative flex-shrink-0 flex items-center justify-center"
-            style={{ width: 280, height: 280 }}>
-            <FloatingTechIcons />
+          <div
+            className="relative flex-shrink-0 flex items-center justify-center w-[200px] h-[200px] xs:w-[220px] xs:h-[220px] sm:w-[250px] sm:h-[250px] md:w-[280px] md:h-[280px]"
+          >
+            <FloatingTechIcons radius={orbitRadius} />
             <TiltPhoto />
           </div>
 
@@ -539,9 +622,9 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
             <AnimatedName />
 
             {/* Typewriter */}
-            <motion.div className="h-6 flex items-center"
+            <motion.div className="min-h-6 flex items-center justify-center md:justify-start w-full"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }}>
-              <span className="text-sm sm:text-base text-[#aaa6c3] font-medium whitespace-nowrap">
+              <span className="text-xs sm:text-sm md:text-base text-[#aaa6c3] font-medium text-center md:text-left leading-snug">
                 {role}
                 <motion.span
                   className="inline-block w-[2px] h-[1em] bg-[#915EFF] ml-1 align-middle rounded-sm"
@@ -552,7 +635,7 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
             </motion.div>
 
             {/* Stats row */}
-            <motion.div className="flex gap-2 flex-wrap"
+            <motion.div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}>
               {stats.map((s, i) => (
                 <StatCard key={s.label} {...s} delay={1.9 + i * 0.1} />
@@ -561,8 +644,8 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
 
             {/* CTA button */}
             <motion.button
-              onClick={handleEnter}
-              className="relative px-8 py-3 rounded-full font-bold text-white text-sm sm:text-base overflow-hidden"
+              onClick={() => handleExplore(false)}
+              className="relative w-full sm:w-auto px-6 sm:px-8 py-3 min-h-[44px] rounded-full font-bold text-white text-sm sm:text-base overflow-hidden"
               style={{
                 background: "linear-gradient(135deg,#915EFF 0%,#6d28d9 50%,#00cea8 100%)",
                 backgroundSize: "200% 200%",
@@ -599,15 +682,15 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
             </motion.button>
 
             {/* Social links — inside card, never overlaps */}
-            <motion.div className="flex items-center gap-5 mt-1"
+            <motion.div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2 mt-1 w-full"
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.3 }}>
               {[
                 { label: "LinkedIn", href: "https://www.linkedin.com/in/kamashwara-dk", hoverColor: "#915EFF" },
                 { label: "GitHub",   href: "https://github.com/kamashwara-dk",          hoverColor: "#915EFF" },
                 { label: "Resume",   href: "/resume.pdf", download: "Kamashwara_Resume.pdf", hoverColor: "#00cea8" },
               ].map((link, i) => (
-                <span key={link.label} className="flex items-center gap-5">
-                  {i > 0 && <span className="text-[#aaa6c3]/25 text-xs -ml-2">·</span>}
+                <span key={link.label} className="flex items-center gap-4">
+                  {i > 0 && <span className="text-[#aaa6c3]/25 text-xs hidden sm:inline">·</span>}
                   <motion.a
                     href={link.href}
                     target={link.download ? undefined : "_blank"}
@@ -624,6 +707,8 @@ const LandingPage = ({ onEnter }: LandingPageProps) => {
 
           </div>{/* end right col */}
         </motion.div>
+
+        <ScrollExplore onExplore={() => handleExplore(true)} />
       </motion.div>
     </>
   );

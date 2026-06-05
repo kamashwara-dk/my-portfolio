@@ -122,14 +122,14 @@ const Navbar = () => {
             whileHover={{ rotate: 360 }}
             transition={{ duration: 0.5 }}
           />
-          <p className='text-white text-[18px] font-bold cursor-pointer flex'>
+          <p className='text-white text-base sm:text-[18px] font-bold cursor-pointer flex flex-wrap'>
             Kamashwara &nbsp;
-            <span className='sm:block hidden'>| Portfolio</span>
+            <span className='hidden md:inline'>| Portfolio</span>
           </p>
         </a>
 
         {/* --- DESKTOP MENU --- */}
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
+        <ul className='list-none hidden lg:flex flex-row items-center gap-5 xl:gap-8'>
           {navLinks.map((link, i) => (
             <motion.li
               key={link.id}
@@ -137,7 +137,7 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 * i + 0.3, duration: 0.4 }}
               className={`${active === link.title ? "text-white" : "text-secondary"
-                } hover:text-white text-[18px] font-medium cursor-pointer nav-link-hover`}
+                } hover:text-white text-[15px] xl:text-[17px] font-medium cursor-pointer nav-link-hover whitespace-nowrap`}
               onClick={() => setActive(link.title)}
             >
               {renderNavLink(link)}
@@ -145,24 +145,38 @@ const Navbar = () => {
           ))}
         </ul>
 
-        {/* --- MOBILE MENU --- */}
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <motion.img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain cursor-pointer'
+        {/* --- MOBILE / TABLET MENU --- */}
+        <div className='lg:hidden flex flex-1 justify-end items-center'>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            className="w-11 h-11 flex items-center justify-center"
             onClick={() => setToggle(!toggle)}
-            whileTap={{ scale: 0.85 }}
-          />
+          >
+            <motion.img
+              src={toggle ? close : menu}
+              alt='menu'
+              className='w-7 h-7 object-contain cursor-pointer'
+              whileTap={{ scale: 0.85 }}
+            />
+          </button>
 
           <AnimatePresence>
             {toggle && (
+              <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="mobile-menu-backdrop"
+                onClick={() => setToggle(false)}
+              />
               <motion.div
                 initial={{ opacity: 0, scale: 0.85, y: -10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.85, y: -10 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[200px] z-10 rounded-xl shadow-xl shadow-black/40"
+                className="p-5 sm:p-6 black-gradient absolute top-20 right-0 left-0 sm:left-auto mx-4 my-2 sm:min-w-[220px] z-30 rounded-xl shadow-xl shadow-black/40"
               >
                 <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
                   {navLinks.map((link, i) => (
@@ -180,6 +194,7 @@ const Navbar = () => {
                   ))}
                 </ul>
               </motion.div>
+              </>
             )}
           </AnimatePresence>
         </div>

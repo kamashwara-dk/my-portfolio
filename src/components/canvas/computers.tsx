@@ -4,19 +4,24 @@ import { Suspense, useEffect, useState } from "react";
 
 import CanvasLoader from "../loader";
 
+type DeviceSize = "mobile" | "tablet" | "desktop";
+
 type ComputersProps = {
-  isMobile: boolean;
+  device: DeviceSize;
 };
 
-// Computers
-const Computers = ({ isMobile }: ComputersProps) => {
-  // Import scene
+const deviceConfig: Record<DeviceSize, { scale: number; position: [number, number, number]; fov: number }> = {
+  mobile: { scale: 0.55, position: [0, -3.2, -2.4], fov: 28 },
+  tablet: { scale: 0.65, position: [0, -3.15, -2], fov: 26 },
+  desktop: { scale: 0.75, position: [0, -3.25, -1.5], fov: 25 },
+};
+
+const Computers = ({ device }: ComputersProps) => {
   const computer = useGLTF("./desktop_pc/scene.gltf");
+  const { scale, position } = deviceConfig[device];
 
   return (
-    // Mesh
     <mesh>
-      {/* Light */}
       <hemisphereLight intensity={0.15} groundColor="black" />
       <pointLight intensity={1} />
       <spotLight
@@ -29,42 +34,38 @@ const Computers = ({ isMobile }: ComputersProps) => {
       />
       <primitive
         object={computer.scene}
-        scale={isMobile ? 0.7 : 0.75}
-        position={isMobile ? [0, -3, -2.2] : [0, -3.25, -1.5]}
+        scale={scale}
+        position={position}
         rotation={[-0.01, -0.2, -0.1]}
       />
     </mesh>
   );
 };
 
-// Computer Canvas
 const ComputersCanvas = () => {
-  // state to check mobile
-  const [isMobile, setIsMobile] = useState(false);
+  const [device, setDevice] = useState<DeviceSize>("desktop");
 
-  // Check if device is Mobile
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 500px)");
-
-    setIsMobile(mediaQuery.matches);
-
-    // handle screen size change
-    const handleMediaQueryChange = (event: MediaQueryListEvent) => {
-      setIsMobile(event?.matches);
+    const updateDevice = () => {
+      const width = window.innerWidth;
+      if (width < 640) setDevice("mobile");
+      else if (width < 1024) setDevice("tablet");
+      else setDevice("desktop");
     };
 
-    mediaQuery.addEventListener("change", handleMediaQueryChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleMediaQueryChange);
-    };
+    updateDevice();
+    window.addEventListener("resize", updateDevice);
+    return () => window.removeEventListener("resize", updateDevice);
   }, []);
+
+  const { fov } = deviceConfig[device];
 
   return (
     <Canvas
+      className="w-full h-full"
       frameloop="demand"
       shadows
-      camera={{ position: [20, 3, 5], fov: 25 }}
+      camera={{ position: [20, 3, 5], fov }}
       gl={{ preserveDrawingBuffer: true, alpha: true }}
     >
       {/* Canvas Loader show on fallback */}
@@ -75,7 +76,7 @@ const ComputersCanvas = () => {
           minPolarAngle={Math.PI / 2}
         />
         {/* Show Model */}
-        <Computers isMobile={isMobile} />
+        <Computers device={device} />
       </Suspense>
 
       {/* Preload all */}

@@ -456,10 +456,15 @@
 /* Mobile Responsiveness  */
 /* ===================== */
 
-/* Full-width cards on mobile */
-@media (max-width: 640px) {
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Full-width cards on mobile only */
+@media (max-width: 639px) {
   .card-glow {
     width: 100% !important;
+    max-width: 100% !important;
   }
 
   /* Better touch targets */
@@ -491,41 +496,64 @@
   }
 }
 
-/* Tablet adjustments */
-@media (max-width: 768px) {
-  .card-glow {
+/* Improve overall mobile experience */
+@media (max-width: 450px) {
+  .hero-head-text {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+  }
+
+  .service-card {
     width: 100% !important;
   }
 }
 
-/* Improve overall mobile experience */
-@media (max-width: 450px) {
-
-  /* Reduce hero text size on very small screens */
-  .hero-head-text {
-    font-size: 32px !important;
-    line-height: 40px !important;
+/* Timeline — mobile layout fixes */
+@media (max-width: 767px) {
+  .vertical-timeline {
+    padding: 0 !important;
   }
 
-  /* Make service cards stack */
-  .service-card {
-    width: 100% !important;
+  .vertical-timeline-element-content {
+    margin-left: 0 !important;
+    word-break: break-word;
   }
 
-  /* Smoother scrolling on mobile */
-  html {
-    scroll-padding-top: 80px;
+  .vertical-timeline-element-content h3 {
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+  }
+
+  .vertical-timeline-element-content p {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* Gradient blobs — scale down on small screens */
+@media (max-width: 639px) {
+  .blob-1 {
+    width: 280px;
+    height: 280px;
+  }
+
+  .blob-2 {
+    width: 220px;
+    height: 220px;
+  }
+
+  .blob-3 {
+    width: 200px;
+    height: 200px;
   }
 }
 
 /* Mobile menu backdrop */
-@media (max-width: 640px) {
-  .mobile-menu-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 5;
-  }
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 15;
 }
 
 /* ===================================== */
@@ -686,8 +714,8 @@
 /* Landing Page Styles                   */
 /* ===================================== */
 
-/* Prevent body scroll while landing page is visible */
-body:has(.landing-active) {
+/* Prevent body scroll only while landing page is active (removed on exit start) */
+body.landing-active {
   overflow: hidden;
 }
 

@@ -112,27 +112,27 @@ Here is the folder structure of this app.
 # .env
 
 # email js configuration
-VITE_APP_SERVICE_ID=XXXXXXXXXXXXXXXX
-VITE_APP_TEMPLATE_ID=XXXXXXXXXXXXXXXX
-VITE_APP_EMAILJS_KEY=XXXXXXXXXXXXXXXX
+VITE_APP_EMAILJS_SERVICE_ID=XXXXXXXXXXXXXXXX
+VITE_APP_EMAILJS_TEMPLATE_ID=XXXXXXXXXXXXXXXX
+VITE_APP_EMAILJS_PUBLIC_KEY=XXXXXXXXXXXXXXXX
 VITE_APP_EMAILJS_RECIEVER=your@email.com
 ```
 
-5. ### Service ID (Replace VITE_APP_SERVICE_ID):
+5. ### Service ID (Replace VITE_APP_EMAILJS_SERVICE_ID):
 
 - Visit the website where you are obtaining the service ID.
 - Log in to your account or sign up if needed.
 - Navigate to the section related to API keys or services.
 - Find and copy the Service ID associated with your account.
 
-6. ### Template ID (Replace VITE_APP_TEMPLATE_ID):
+6. ### Template ID (Replace VITE_APP_EMAILJS_TEMPLATE_ID):
 
 - Visit [EmailJS](https://emailjs.com "EmailJS") Website.
 - Log in to your account or sign up if necessary.
 - Access the section for email templates or integration.
 - Locate the template you want to use and copy its Template ID.
 
-7. ### EmailJS Public Key (Replace VITE_APP_EMAILJS_KEY):
+7. ### EmailJS Public Key (Replace VITE_APP_EMAILJS_PUBLIC_KEY):
 
 - Go to the EmailJS website.
 - Log in to your account or create one if you haven't.

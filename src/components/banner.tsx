@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
 
 import { close, bulb } from "../assets";
 
@@ -48,6 +47,7 @@ const Banner = ({ hide, setHide }: BannerProps) => {
             />
             <span className="sr-only">Light bulb</span>
           </span>
+          Welcome! Feel free to explore my portfolio and reach out via the Contact section.
         </p>
       </div>
       <div className="flex items-center">

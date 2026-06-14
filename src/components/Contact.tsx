@@ -60,8 +60,9 @@ const Contact = () => {
         },
         (error) => {
           setLoading(false);
-          console.error(error);
-          alert("Something went wrong. Please try again.");
+          console.error("Full EmailJS Error:", JSON.stringify(error, null, 2));
+          console.error("Error keys:", Object.keys(error));
+          alert(`Something went wrong. Check console for details.`);
         }
       );
   };

@@ -20,7 +20,6 @@
     "css",
     "tailwindcss"
   ],
-
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -46,6 +45,7 @@
     "three-stdlib": "^2.36.1"
   },
   "devDependencies": {
+    "@types/node": "^22.19.21",
     "@types/react": "^19.2.9",
     "@types/react-dom": "^19.2.3",
     "@types/react-vertical-timeline-component": "^3.3.6",

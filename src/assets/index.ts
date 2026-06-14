@@ -51,8 +51,8 @@ import ibm from "./certificates/IBM.png";
 import sih from "./certificates/SIH.png";
 import solutionarch from "./certificates/solutionarch.png";
 
-// 7. Temporary Preview Icon
-const preview = menu;
+// 7. Preview Icon
+import preview from "./preview.png";
 
 // 8. Export Everything
 export {
